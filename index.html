@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bishal Mahato | Cybersecurity Student</title>
+<style>
+:root{
+  --bg:#090b12;
+  --panel:#0f1524;
+  --panel-2:#0b1120;
+  --neon:#3cf7ff;
+  --neon2:#a855f7;
+  --accent:#00ff99;
+  --text:#e6f1ff;
+  --muted:#9fb3c8;
+  --glow:0 0 10px rgba(60,247,255,.45),0 0 30px rgba(168,85,247,.25);
+  --glow-strong:0 0 16px rgba(60,247,255,.7),0 0 42px rgba(168,85,247,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:"Segoe UI",system-ui,sans-serif;
+  background:
+    radial-gradient(900px 500px at 20% -10%,rgba(60,247,255,.15),transparent 60%),
+    radial-gradient(900px 600px at 90% 10%,rgba(168,85,247,.18),transparent 60%),
+    var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit;}
+/* ========= PARTICLE CANVAS ========= */
+#particles{
+  position:fixed;inset:0;z-index:-1;
+}
+/* ========= NAV ========= */
+header{
+  position:sticky;top:0;z-index:999;
+  backdrop-filter:blur(14px);
+  background:rgba(9,11,18,.85);
+  border-bottom:1px solid rgba(60,247,255,.15);
+}
+nav{
+  max-width:1200px;margin:auto;padding:16px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{
+  font-weight:800;letter-spacing:3px;
+  color:var(--neon);text-shadow:var(--glow);
+}
+nav ul{display:flex;gap:18px;list-style:none;}
+nav a{
+  padding:8px 12px;border-radius:8px;
+  transition:all .3s ease;
+}
+nav a:hover{
+  color:var(--neon);
+  background:rgba(60,247,255,.08);
+  text-shadow:var(--glow);
+}
+/* ========= HERO ========= */
+.hero{
+  max-width:1200px;margin:auto;
+  padding:90px 24px 50px;
+  display:grid;grid-template-columns:1.2fr .8fr;gap:30px;
+  align-items:center;
+}
+.hero h1{
+  font-size:clamp(2.2rem,4.2vw,3.8rem);
+  text-shadow:var(--glow);
+}
+.tagline{
+  color:var(--accent);
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.hero p{color:var(--muted);margin:14px 0 24px;}
+.btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn{
+  padding:12px 20px;border-radius:10px;
+  border:1px solid rgba(60,247,255,.4);
+  background:linear-gradient(90deg,rgba(60,247,255,.18),rgba(168,85,247,.12));
+  box-shadow:var(--glow);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:var(--glow-strong);}
+/* ========= CARDS ========= */
+section{max-width:1200px;margin:40px auto;padding:0 24px;}
+.section-title{
+  font-size:1.7rem;margin-bottom:18px;
+  color:var(--neon);text-shadow:var(--glow);
+}
+.grid{
+  display:grid;gap:18px;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+}
+.card{
+  background:var(--panel);
+  border:1px solid rgba(60,247,255,.18);
+  border-radius:16px;
+  padding:22px;
+  box-shadow:var(--glow);
+  transition:transform .3s ease, box-shadow .3s ease, border .3s ease;
+  position:relative;overflow:hidden;
+}
+.card:before{
+  content:"";
+  position:absolute;inset:-2px;
+  background:linear-gradient(120deg,transparent,rgba(60,247,255,.25),transparent);
+  opacity:0;transition:opacity .4s ease;
+}
+.card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(60,247,255,.55);
+  box-shadow:var(--glow-strong);
+}
+.card:hover:before{opacity:1;animation:shimmer 2s linear infinite;}
+@keyframes shimmer{0%{transform:translateX(-60%);}100%{transform:translateX(60%);}}
+
+/* ========= LISTS ========= */
+.skills li,.certs li{
+  list-style:none;padding:8px 0;
+  border-bottom:1px dashed rgba(60,247,255,.2);
+  color:var(--muted);
+}
+
+/* ========= PROJECT ========= */
+.project-title{font-weight:700;color:var(--text);}
+.project-card{cursor:pointer;}
+
+/* ========= FOOTER ========= */
+.footer{
+  text-align:center;padding:30px;
+  color:var(--muted);
+  border-top:1px solid rgba(60,247,255,.12);
+  margin-top:50px;
+}
+
+/* ========= SCANLINES + HUD ========= */
+.scanline{
+  position:fixed;left:0;top:0;width:100%;height:100%;
+  pointer-events:none;
+  background:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:100% 4px;
+  mix-blend-mode:soft-light;opacity:.25;
+  animation:scan 10s linear infinite;
+}
+@keyframes scan{from{background-position:0 0;}to{background-position:0 40px;}}
+.orb{
+  position:absolute;border-radius:50%;filter:blur(8px);opacity:.35;
+  animation:float 6s ease-in-out infinite;
+}
+.orb.one{width:150px;height:150px;right:10%;top:12%;background:var(--neon);}
+.orb.two{width:190px;height:190px;left:8%;bottom:10%;background:var(--neon2);}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-18px);}}
+
+/* ========= GLITCH TEXT ========= */
+.glitch{position:relative;display:inline-block;}
+.glitch::before,.glitch::after{
+  content:attr(data-text);
+  position:absolute;left:0;top:0;
+  opacity:.7;pointer-events:none;
+}
+.glitch::before{
+  color:#ff00ff;transform:translate(2px,-2px);
+  clip-path:inset(0 0 60% 0);animation:glitch 2s infinite;
+}
+.glitch::after{
+  color:#00ffff;transform:translate(-2px,2px);
+  clip-path:inset(60% 0 0 0);animation:glitch 2s infinite reverse;
+}
+@keyframes glitch{
+  0%{clip-path:inset(0 0 80% 0);}
+  50%{clip-path:inset(30% 0 30% 0);}
+  100%{clip-path:inset(70% 0 0 0);}
+}
+
+/* ========= SKILLS RADAR ========= */
+.radar{
+  position:relative;height:260px;border-radius:16px;
+  background:radial-gradient(circle,rgba(60,247,255,.15) 2px,transparent 2px),
+             radial-gradient(circle,rgba(60,247,255,.15) 2px,transparent 2px);
+  background-size:60px 60px,120px 120px;
+  overflow:hidden;
+  border:1px solid rgba(60,247,255,.3);
+}
+.radar::before{
+  content:"";position:absolute;inset:-30%;
+  background:conic-gradient(from 0deg,rgba(60,247,255,.35),transparent 45%);
+  animation:spin 4s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.radar .blip{
+  position:absolute;width:8px;height:8px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 12px var(--accent);
+  animation:blip 2s infinite;
+}
+@keyframes blip{0%,100%{transform:scale(1);}50%{transform:scale(1.6);}}
+
+/* ========= MODAL ========= */
+.modal{
+  position:fixed;inset:0;display:none;
+  background:rgba(0,0,0,.65);backdrop-filter:blur(6px);
+  align-items:center;justify-content:center;z-index:1000;
+}
+.modal.active{display:flex;}
+.modal-content{
+  background:var(--panel);
+  border:1px solid rgba(60,247,255,.3);
+  box-shadow:var(--glow-strong);
+  padding:24px;border-radius:14px;max-width:520px;width:90%;
+}
+.modal-close{
+  float:right;cursor:pointer;color:var(--neon);
+}
+
+@media(max-width:900px){.hero{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<div class="scanline"></div>
+<div class="orb one"></div>
+<div class="orb two"></div>
+
+<header>
+  <nav>
+    <div class="logo glitch" data-text="BISHAL">BISHAL</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certs">Certificates</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="tagline">Cybersecurity Student</div>
+    <h1 class="glitch" data-text="Bishal Mahato">Bishal Mahato</h1>
+    <p>Focused on ethical hacking, network defense, and cyber research. Building skill through real‑world experimentation and advanced security tooling.</p>
+    <div class="btns">
+      <a class="btn" href="#projects">View Projects</a>
+      <a class="btn" href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Academic Focus</h3>
+    <p>High‑tech, cyber‑themed learning portfolio centered on security research and defensive experimentation.</p>
+    <ul class="skills">
+      <li>Threat Modeling & Recon</li>
+      <li>Wireless Security Research</li>
+      <li>Network Traffic Analysis</li>
+    </ul>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">About</h2>
+  <div class="card">
+    <p>I'm Bishal Mahato, a Cybersecurity Student exploring modern attack surfaces, wireless security, and network defense. I build tools and run experiments to understand how systems fail—and how to make them resilient.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <h2 class="section-title">Skills</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Tools & Platforms</h3>
+      <ul class="skills">
+        <li>Kali Linux</li>
+        <li>Burp Suite</li>
+        <li>Nmap</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Security Radar</h3>
+      <div class="radar">
+        <span class="blip" style="left:30%;top:35%"></span>
+        <span class="blip" style="left:55%;top:60%"></span>
+        <span class="blip" style="left:70%;top:30%"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <h2 class="section-title">Certificates</h2>
+  <div class="card">
+    <ul class="certs">
+      <li>Video Editing Certificate</li>
+    </ul>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="section-title">Projects</h2>
+  <div class="grid">
+    <div class="card project-card" data-title="WiFi Jammer Tool" data-desc="Cybersecurity project focused on wireless disruption and experimentation. Demonstrates understanding of wireless environments and signal interference for defensive research.">
+      <div class="project-title">WiFi Jammer Tool</div>
+      <p>Click to expand project details.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contact</h2>
+  <div class="grid">
+    <a class="card" href="https://github.com/BishalMahato" target="_blank" rel="noopener">GitHub</a>
+    <a class="card" href="https://www.linkedin.com/in/bishal-mahato/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="card" href="mailto:bm20640@gmail.com">Email</a>
+  </div>
+</section>
+
+<div class="footer">© 2026 Bishal Mahato — Cybersecurity Portfolio</div>
+
+<!-- Modal -->
+<div class="modal" id="projectModal">
+  <div class="modal-content">
+    <span class="modal-close" id="closeModal">✕</span>
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc"></p>
+  </div>
+</div>
+
+<script>
+// ===== PARTICLE BACKGROUND =====
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+let w,h,particles=[];
+function resize(){
+  w=canvas.width=window.innerWidth;
+  h=canvas.height=window.innerHeight;
+}
+window.addEventListener('resize',resize);resize();
+for(let i=0;i<80;i++){
+  particles.push({
+    x:Math.random()*w,y:Math.random()*h,
+    vx:(Math.random()-.5)*0.6,vy:(Math.random()-.5)*0.6,
+    r:Math.random()*2+1
+  });
+}
+function animate(){
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle='rgba(60,247,255,.8)';
+  particles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>w)p.vx*=-1;
+    if(p.y<0||p.y>h)p.vy*=-1;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+
+// ===== PROJECT MODAL =====
+const modal=document.getElementById('projectModal');
+const modalTitle=document.getElementById('modalTitle');
+const modalDesc=document.getElementById('modalDesc');
+document.querySelectorAll('.project-card').forEach(card=>{
+  card.addEventListener('click',()=>{
+    modalTitle.textContent=card.dataset.title;
+    modalDesc.textContent=card.dataset.desc;
+    modal.classList.add('active');
+  });
+});
+document.getElementById('closeModal').addEventListener('click',()=>modal.classList.remove('active'));
+modal.addEventListener('click',(e)=>{if(e.target===modal)modal.classList.remove('active');});
+</script>
+</body>
+</html>
